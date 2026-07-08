@@ -1,59 +1,46 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🖥️ Website Monitoring Perangkat Pelanggan - GraPARI Telkomsel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![Laravel Version](https://img.shields.io/badge/Laravel-v12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP Version](https://img.shields.io/badge/PHP-v8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
+[![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-v5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com)
 
-## About Laravel
+Aplikasi berbasis web untuk memonitoring status dan jenis perangkat pelanggan secara *real-time* di GraPARI Telkomsel. Proyek ini dibangun menggunakan **Laravel** dengan sistem manajemen hak akses (*Role-Based Access Control*) antara Admin dan User biasa.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🔒 Autentikasi & Hak Akses (RBAC)
+* **Halaman Login Kustom:** Tampilan login interaktif bertema GraPARI dengan maskot Veronika.
+* **Role Admin:** Memiliki akses penuh ke Dashboard, Grafik, Kelola Data (CRUD Perangkat), dan Kelola Akun User.
+* **Role User Biasa:** Hanya memiliki hak akses untuk melihat **Data Perangkat** dan melakukan **Tambah Perangkat**. Jika mencoba mengakses halaman admin, sistem otomatis menolak.
 
-## Learning Laravel
+### 📊 Dashboard & Grafik Dinamis
+* **Grafik Berdasarkan Status:** Menampilkan visualisasi jumlah perangkat berstatus `OK` dan `NO OK` menggunakan Chart.js.
+* **Grafik Berdasarkan Jenis Perangkat:** Secara otomatis mengelompokkan (*grouping*) dan menghitung jumlah tiap jenis perangkat langsung secara dinamis dari database tanpa *hardcode*.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 📦 Manajemen Data & Export
+* **CRUD Data Perangkat:** Manajemen data inventaris perangkat (Hanya Admin).
+* **Export Excel:** Mengunduh seluruh data perangkat langsung ke format `.xlsx` dengan satu klik.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 📂 Struktur Rute Utama (Routing)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Sistem pengamanan rute menggunakan validasi langsung via Closure di `routes/web.php` untuk memastikan keamanan data:
 
-### Premium Partners
+* **Guest Routes:** `/login`
+* **Protected Routes (Semua Role):** `/data-perangkat`, `/tambah-perangkat`, `/download-excel`, `/logout`
+* **Admin Only Routes:** `/dashboard`, `/kelola-data`, `/kelola-akun`, `/perangkat/{no}/edit`
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## 🚀 Panduan Instalasi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal Anda:
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 1. Kloning Repositori
+```bash
+git clone [https://github.com/elamelina/website-telkom.git](https://github.com/elamelina/website-telkom.git)
+cd nama-repo-anda
