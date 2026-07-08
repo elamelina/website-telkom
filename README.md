@@ -42,5 +42,5 @@ Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal And
 
 ### 1. Kloning Repositori
 ```bash
-git clone [https://github.com/username-anda/nama-repo-anda.git](https://github.com/username-anda/nama-repo-anda.git)
+git clone [https://github.com/elamelina/website-telkom.git](https://github.com/elamelina/website-telkom.git)
 cd nama-repo-anda
