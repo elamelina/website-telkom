@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DataPerangkatController;
 use App\Http\Controllers\TambahPerangkatController;
@@ -42,9 +43,25 @@ Route::middleware('auth')->group(function () {
             };
         };
 
-        // Dashboard (Sekarang hanya bisa diakses oleh Admin)
+        // Dashboard (Kueri otomatis mengikuti isi database perangkat)
         Route::get('/dashboard', $adminCheck(function () {
-            return view('dashboard');
+            // 1. Ambil data untuk Grafik Status (OK vs NO OK)
+            $statusOk = DB::table('perangkat')->where(DB::raw('LOWER(status)'), 'ok')->count();
+            $statusNoOk = DB::table('perangkat')->where(DB::raw('LOWER(status)'), 'no ok')->count();
+
+            // 2. Ambil data Jenis Perangkat secara OTOMATIS (Dinamis Grouping)
+            $dataJenis = DB::table('perangkat')
+                ->select('jenis_perangkat', DB::raw('count(*) as total'))
+                ->whereNotNull('jenis_perangkat')
+                ->groupBy('jenis_perangkat')
+                ->get();
+
+            // Pecah menjadi array labels (nama jenis) dan array data (jumlahnya)
+            $jenisLabels = $dataJenis->pluck('jenis_perangkat')->toArray();
+            $jenisTotals = $dataJenis->pluck('total')->toArray();
+
+            // Kirim variabel ke view dashboard
+            return view('dashboard', compact('statusOk', 'statusNoOk', 'jenisLabels', 'jenisTotals'));
         }))->name('dashboard');
 
         // Kelola Data
